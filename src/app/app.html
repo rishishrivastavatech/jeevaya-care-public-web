@@ -1,0 +1,728 @@
+<div class="min-h-screen flex flex-col bg-[#F8FAFC] text-slate-900 selection:bg-[#00A896]/20 selection:text-[#0F4C81]">
+
+      <!-- ==================== STICKY EDITORIAL HEADER ==================== -->
+      <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80">
+        <!-- Top Announcement Bar -->
+        <div class="bg-[#0F4C81] text-white text-xs py-2 px-4 text-center font-medium">
+          Now onboarding multi-generational families across Indian metros, Tier-2 cities &amp; global NRI households &bull;
+          <button
+            type="button"
+            (click)="openWaitlistModal('Whole Family (All Ages)')"
+            class="underline font-bold text-[#5EEAD4] hover:text-white ml-1 cursor-pointer">
+            Reserve Family Access &rarr;
+          </button>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex items-center justify-between h-20">
+            <!-- Brand Logo & Wordmark -->
+            <a href="#" class="flex items-center gap-3 group focus:outline-none" aria-label="JeevayaCare Home">
+              <svg class="w-10 h-10 sm:w-11 sm:h-11 shrink-0 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="JeevayaCare J-Pulse Shield Monogram">
+                <!-- Left Shield Half & Stylized 'J' in Deep Trust Blue (#0F4C81) -->
+                <path d="M31 7L12 14.5V30.5C12 42.8 19.6 52.4 31 57C23.5 52.8 18.5 45.2 18.5 36.2V19.5L31 14.8V35.5C31 41.2 26.8 45.2 21.5 45.2C18.8 45.2 16.5 44.1 15 42.4" stroke="#0F4C81" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M31 14.8V35.5C31 40.8 27.1 44.6 22.1 44.6C19.3 44.6 17.1 43.3 15.8 41.5" stroke="#0F4C81" stroke-width="4.5" stroke-linecap="round"/>
+                <!-- Right Shield Half & ECG Pulse Line in Vital Teal (#00A896) -->
+                <path d="M35.5 8.8L52 15.2V27.5" stroke="#00A896" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M52 36.5C50.4 46.2 43.2 53.5 32 57.5C28.8 56.3 25.9 54.8 23.4 52.9" stroke="#00A896" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <!-- ECG Heartbeat Line -->
+                <path d="M33.5 32.5H38.5L41.5 24.5L45.5 39.5L48.5 32.5H54.5" stroke="#00A896" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <div class="flex flex-col">
+                <span class="text-2xl sm:text-[26px] font-extrabold tracking-tight leading-none">
+                  <span class="text-[#0F4C81]">Jeevaya</span><span class="text-[#00A896]">Care</span>
+                </span>
+                <span class="text-[10px] font-semibold uppercase tracking-widest text-slate-400 mt-0.5 hidden sm:block">jeevayacare.com</span>
+              </div>
+            </a>
+
+            <!-- Product Navigation -->
+            <nav class="hidden lg:flex items-center gap-8 text-[15px] font-medium text-slate-600">
+              <a href="#why-jeevayacare" class="hover:text-[#0F4C81] transition-colors">Why JeevayaCare</a>
+              <a href="#product-ecosystem" class="hover:text-[#0F4C81] transition-colors">The Product</a>
+              <a href="#trust-standards" class="hover:text-[#0F4C81] transition-colors">Clinical Trust</a>
+              <a href="#faq" class="hover:text-[#0F4C81] transition-colors">FAQ</a>
+            </nav>
+
+            <!-- Waitlist CTA -->
+            <div class="hidden sm:flex items-center gap-3">
+              <button
+                type="button"
+                (click)="openWaitlistModal('Whole Family (All Ages)')"
+                class="px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-[#0F4C81] hover:bg-[#0A365C] shadow-sm hover:shadow transition-all cursor-pointer">
+                Join Family Waitlist
+              </button>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <button
+              type="button"
+              (click)="toggleMobileMenu()"
+              class="lg:hidden p-2.5 rounded-xl text-slate-700 hover:bg-slate-100 focus:outline-none cursor-pointer"
+              [attr.aria-expanded]="mobileMenuOpen()"
+              aria-label="Toggle Navigation Menu">
+              @if (mobileMenuOpen()) {
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+              } @else {
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+              }
+            </button>
+          </div>
+        </div>
+
+        <!-- Mobile Menu Drawer -->
+        @if (mobileMenuOpen()) {
+          <div class="lg:hidden bg-white border-t border-slate-100 px-4 pt-3 pb-6 space-y-2 shadow-lg">
+            <a href="#why-jeevayacare" (click)="closeMobileMenu()" class="block py-2.5 px-3 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50">Why JeevayaCare</a>
+            <a href="#product-ecosystem" (click)="closeMobileMenu()" class="block py-2.5 px-3 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50">The Product</a>
+            <a href="#trust-standards" (click)="closeMobileMenu()" class="block py-2.5 px-3 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50">Clinical Trust</a>
+            <a href="#faq" (click)="closeMobileMenu()" class="block py-2.5 px-3 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50">FAQ</a>
+            <div class="pt-3 border-t border-slate-100">
+              <button
+                type="button"
+                (click)="closeMobileMenu(); openWaitlistModal('Whole Family (All Ages)')"
+                class="w-full py-3 rounded-xl text-sm font-semibold text-white bg-[#0F4C81] hover:bg-[#0A365C] cursor-pointer">
+                Join Family Waitlist
+              </button>
+            </div>
+          </div>
+        }
+      </header>
+
+      <!-- ==================== HERO: THE PRODUCT VISION ==================== -->
+      <section class="relative pt-12 pb-20 sm:pt-20 sm:pb-28 overflow-hidden">
+        <div class="absolute inset-0 pointer-events-none -z-10">
+          <div class="absolute -top-28 right-0 w-[460px] h-[460px] rounded-full bg-[#00A896]/10 blur-3xl"></div>
+          <div class="absolute top-32 -left-28 w-[460px] h-[460px] rounded-full bg-[#0F4C81]/10 blur-3xl"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+
+            <!-- Left Column: Product Narrative -->
+            <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
+              <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-teal-50 border border-[#00A896]/25 text-[#008778] text-xs sm:text-sm font-semibold">
+                Introducing JeevayaCare &bull; Connected Health for Every Generation
+              </div>
+
+              <h1 class="text-4xl sm:text-5xl lg:text-[52px] font-extrabold text-slate-900 tracking-tight leading-[1.12]">
+                One connected health circle for <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#0F4C81] to-[#00A896]">every generation of your family.</span>
+              </h1>
+
+              <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                From pediatric milestones and busy workweeks to post-op recovery and parental care—JeevayaCare keeps your entire household healthy, prepared, and connected across India and the world.
+              </p>
+
+              <!-- Editorial CTAs -->
+              <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                <button
+                  type="button"
+                  (click)="openWaitlistModal('Whole Family (All Ages)')"
+                  class="w-full sm:w-auto px-7 py-4 rounded-2xl text-base font-semibold text-white bg-[#0F4C81] hover:bg-[#0A365C] shadow-lg shadow-[#0F4C81]/20 hover:shadow-xl transition-all flex items-center justify-center gap-2 cursor-pointer">
+                  <span>Request Early Access</span>
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                  </svg>
+                </button>
+                <a
+                  href="#product-ecosystem"
+                  class="w-full sm:w-auto px-7 py-4 rounded-2xl text-base font-semibold text-[#0F4C81] bg-white hover:bg-slate-50 border border-slate-200 shadow-sm transition-all flex items-center justify-center gap-2">
+                  <span>Explore the Product</span>
+                </a>
+              </div>
+
+              <!-- Philosophy Footnote -->
+              <p class="text-xs sm:text-sm text-slate-500 pt-2">
+                Meaning <span class="font-semibold text-slate-700">“For Long, Healthy Life”</span> in Sanskrit &mdash; built for children, working adults, expecting parents, and seniors alike.
+              </p>
+            </div>
+
+            <!-- Right Column: Visual Product Showcase Card (Unified Family Health Circle) -->
+            <div class="lg:col-span-6">
+              <div class="bg-white rounded-3xl border border-slate-200/90 shadow-[0_24px_50px_-12px_rgba(15,76,129,0.14)] p-6 sm:p-9 relative">
+                <!-- Product Brand Header inside Visual -->
+                <div class="flex items-center justify-between pb-6 border-b border-slate-100">
+                  <div class="flex items-center gap-3.5">
+                    <div class="w-12 h-12 rounded-2xl bg-[#0F4C81] flex items-center justify-center shadow-sm">
+                      <svg class="w-7 h-7" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M31 7L12 14.5V30.5C12 42.8 19.6 52.4 31 57C23.5 52.8 18.5 45.2 18.5 36.2V19.5L31 14.8V35.5C31 41.2 26.8 45.2 21.5 45.2C18.8 45.2 16.5 44.1 15 42.4" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M35.5 8.8L52 15.2V27.5" stroke="#00A896" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M52 36.5C50.4 46.2 43.2 53.5 32 57.5C28.8 56.3 25.9 54.8 23.4 52.9" stroke="#00A896" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M33.5 32.5H38.5L41.5 24.5L45.5 39.5L48.5 32.5H54.5" stroke="#00A896" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                    </div>
+                    <div>
+                      <p class="text-xs font-bold uppercase tracking-wider text-[#00A896]">One Connected Product</p>
+                      <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Unified Family Health Circle</h2>
+                    </div>
+                  </div>
+                  <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">
+                    All Ages &bull; One App
+                  </span>
+                </div>
+
+                <!-- Four Life Stages Inside One Family Circle -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 my-6">
+                  <!-- Stage 1: Kids & Pediatrics -->
+                  <div class="p-4 rounded-2xl bg-[#F8FAFC] border border-slate-200/80 space-y-1.5">
+                    <div class="flex items-center justify-between">
+                      <span class="text-xs font-extrabold uppercase tracking-wider text-[#0F4C81]">Kids &amp; Teens</span>
+                      <span class="w-2 h-2 rounded-full bg-[#00A896]"></span>
+                    </div>
+                    <h3 class="font-bold text-slate-900 text-sm">Growth &amp; Vaccine Continuity</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                      Immunization schedules, pediatric nurse visits at home, and lifelong digital prescriptions.
+                    </p>
+                  </div>
+
+                  <!-- Stage 2: Working Adults -->
+                  <div class="p-4 rounded-2xl bg-[#F8FAFC] border border-slate-200/80 space-y-1.5">
+                    <div class="flex items-center justify-between">
+                      <span class="text-xs font-extrabold uppercase tracking-wider text-[#008778]">Working Adults</span>
+                      <span class="w-2 h-2 rounded-full bg-[#0F4C81]"></span>
+                    </div>
+                    <h3 class="font-bold text-slate-900 text-sm">Preventive &amp; Chronic Balance</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                      Annual wellness panels, wearable sync, and effortless thyroid, diabetes, or BP tracking.
+                    </p>
+                  </div>
+
+                  <!-- Stage 3: Maternity & Recovery -->
+                  <div class="p-4 rounded-2xl bg-[#F8FAFC] border border-slate-200/80 space-y-1.5">
+                    <div class="flex items-center justify-between">
+                      <span class="text-xs font-extrabold uppercase tracking-wider text-[#008778]">Maternity &amp; Recovery</span>
+                      <span class="w-2 h-2 rounded-full bg-[#0F4C81]"></span>
+                    </div>
+                    <h3 class="font-bold text-slate-900 text-sm">At-Home Clinical Support</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                      Post-natal care, physiotherapy, and post-surgery nursing at your doorstep.
+                    </p>
+                  </div>
+
+                  <!-- Stage 4: Aging Parents -->
+                  <div class="p-4 rounded-2xl bg-teal-50/70 border border-[#00A896]/25 space-y-1.5">
+                    <div class="flex items-center justify-between">
+                      <span class="text-xs font-extrabold uppercase tracking-wider text-[#0F4C81]">Parents &amp; Seniors</span>
+                      <span class="w-2 h-2 rounded-full bg-[#00A896]"></span>
+                    </div>
+                    <h3 class="font-bold text-slate-900 text-sm">Dignified Daily Peace</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                      Senior-friendly interface, companion hospital visits, and 1-tap emergency readiness.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Bottom Product Promise -->
+                <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500">
+                  <span>Serving households across <strong class="text-slate-800">Indian metros, Tier-2 cities &amp; global NRIs</strong></span>
+                  <button
+                    type="button"
+                    (click)="openWaitlistModal('Whole Family (All Ages)')"
+                    class="font-bold text-[#0F4C81] hover:text-[#00A896] transition-colors cursor-pointer">
+                    Reserve Family Invite &rarr;
+                  </button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== WHY JEEVAYACARE: FRAGMENTED FAMILY HEALTHCARE ==================== -->
+      <section id="why-jeevayacare" class="py-16 sm:py-24 bg-white border-y border-slate-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="max-w-3xl mx-auto text-center mb-14">
+            <span class="text-xs font-bold uppercase tracking-widest text-[#00A896]">Why We Built JeevayaCare</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2">
+              Why healthcare feels fragmented across a family
+            </h2>
+            <p class="text-slate-600 mt-4 text-base sm:text-lg leading-relaxed">
+              Every Indian household manages health across multiple generations at once—yet pediatricians, diagnostic labs, specialists, and home nurses still operate in disconnected silos.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Contrast Card 1 -->
+            <div class="p-7 rounded-3xl bg-[#F8FAFC] border border-slate-200/80 space-y-4">
+              <div class="inline-flex px-3 py-1 rounded-lg bg-slate-200/70 text-slate-700 text-xs font-bold uppercase tracking-wide">
+                The Everyday Friction
+              </div>
+              <h3 class="text-xl font-bold text-slate-900">Scattered records across WhatsApp &amp; folders</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                A child’s vaccination card sits in a drawer, your own blood tests are buried in email, and your parents’ prescriptions live across five different chat threads.
+              </p>
+              <div class="pt-3 border-t border-slate-200/70">
+                <p class="text-xs font-bold text-[#0F4C81] uppercase tracking-wide mb-1">The JeevayaCare Shift</p>
+                <p class="text-sm font-medium text-slate-800">
+                  One structured, encrypted family health graph where every member’s history is organized and ready before any doctor visit.
+                </p>
+              </div>
+            </div>
+
+            <!-- Contrast Card 2 -->
+            <div class="p-7 rounded-3xl bg-[#F8FAFC] border border-slate-200/80 space-y-4">
+              <div class="inline-flex px-3 py-1 rounded-lg bg-slate-200/70 text-slate-700 text-xs font-bold uppercase tracking-wide">
+                The Everyday Friction
+              </div>
+              <h3 class="text-xl font-bold text-slate-900">Juggling clinics, labs &amp; unverified home help</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Balancing full-time jobs while coordinating pediatric follow-ups, post-surgery physiotherapy, or trustworthy nursing visits at home creates constant logistical stress.
+              </p>
+              <div class="pt-3 border-t border-slate-200/70">
+                <p class="text-xs font-bold text-[#008778] uppercase tracking-wide mb-1">The JeevayaCare Shift</p>
+                <p class="text-sm font-medium text-slate-800">
+                  Vetted nurses, home diagnostics, and dedicated Care Coordinators who bring reliable clinical care directly to your doorstep.
+                </p>
+              </div>
+            </div>
+
+            <!-- Contrast Card 3 -->
+            <div class="p-7 rounded-3xl bg-[#F8FAFC] border border-slate-200/80 space-y-4">
+              <div class="inline-flex px-3 py-1 rounded-lg bg-slate-200/70 text-slate-700 text-xs font-bold uppercase tracking-wide">
+                The Everyday Friction
+              </div>
+              <h3 class="text-xl font-bold text-slate-900">Uncertainty during sudden illness or travel</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Whether a child spikes a fever at midnight or a parent feels dizzy while you are traveling in another city or timezone, finding fast, informed help is overwhelming.
+              </p>
+              <div class="pt-3 border-t border-slate-200/70">
+                <p class="text-xs font-bold text-[#0F4C81] uppercase tracking-wide mb-1">The JeevayaCare Shift</p>
+                <p class="text-sm font-medium text-slate-800">
+                  Instant family escalation and 1-tap emergency readiness that shares location, allergies, and medical history with responders right away.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== THE PRODUCT ECOSYSTEM (INTERACTIVE PRODUCT SHOWCASE) ==================== -->
+      <section id="product-ecosystem" class="py-16 sm:py-24 bg-[#F8FAFC]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="max-w-3xl mx-auto text-center mb-10">
+            <span class="text-xs font-bold uppercase tracking-widest text-[#00A896]">Inside the Product</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2">
+              Three pillars engineered for every life stage
+            </h2>
+            <p class="text-slate-600 mt-3 text-base sm:text-lg">
+              Explore how JeevayaCare unites age-adaptive software, vetted home care professionals, and connected health devices.
+            </p>
+
+            <!-- Product Pillar Selector -->
+            <div class="mt-8 inline-flex flex-wrap justify-center gap-2 p-1.5 rounded-2xl bg-white border border-slate-200 shadow-sm" role="tablist">
+              @for (pillar of productPillars; track pillar.id) {
+                <button
+                  type="button"
+                  role="tab"
+                  [attr.aria-selected]="selectedPillarId() === pillar.id"
+                  (click)="selectProductPillar(pillar.id)"
+                  [class]="selectedPillarId() === pillar.id
+                    ? 'px-5 py-2.5 rounded-xl text-sm font-semibold bg-[#0F4C81] text-white shadow-sm transition-all cursor-pointer'
+                    : 'px-5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all cursor-pointer'">
+                  {{ pillar.badge }}
+                </button>
+              }
+            </div>
+          </div>
+
+          <!-- Active Pillar Editorial Showcase Card -->
+          <div class="bg-white rounded-3xl border border-slate-200/90 shadow-lg p-6 sm:p-10 lg:p-12 mt-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+              <div class="lg:col-span-7 space-y-5">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-teal-50 text-[#008778] text-xs font-bold uppercase tracking-wider">
+                  {{ activePillar().badge }}
+                </span>
+                <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-tight">
+                  {{ activePillar().title }}
+                </h3>
+                <p class="text-base font-medium text-[#0F4C81]">
+                  {{ activePillar().subtitle }}
+                </p>
+                <p class="text-slate-600 text-base leading-relaxed">
+                  {{ activePillar().description }}
+                </p>
+
+                <ul class="space-y-3 pt-2">
+                  @for (point of activePillar().highlights; track point) {
+                    <li class="flex items-start gap-3 text-sm sm:text-base text-slate-700">
+                      <span class="w-6 h-6 rounded-full bg-[#00A896]/15 text-[#008778] flex items-center justify-center shrink-0 mt-0.5 font-bold">&#10003;</span>
+                      <span>{{ point }}</span>
+                    </li>
+                  }
+                </ul>
+              </div>
+
+              <!-- Right Visual Product Card -->
+              <div class="lg:col-span-5">
+                <div class="rounded-3xl bg-gradient-to-br from-[#0F4C81] to-[#0A365C] text-white p-7 sm:p-8 shadow-xl relative overflow-hidden">
+                  <div class="absolute -right-10 -bottom-10 w-44 h-44 rounded-full bg-[#00A896]/25 blur-2xl"></div>
+                  <p class="text-xs font-bold uppercase tracking-widest text-[#00A896] mb-3">
+                    Product Impact
+                  </p>
+                  <p class="text-4xl sm:text-5xl font-extrabold text-white tracking-tight">
+                    {{ activePillar().outcomeStat }}
+                  </p>
+                  <p class="text-sm sm:text-base text-slate-200 mt-2 leading-relaxed">
+                    {{ activePillar().outcomeLabel }}
+                  </p>
+
+                  <div class="mt-8 pt-6 border-t border-white/15 flex items-center justify-between gap-4">
+                    <div>
+                      <p class="text-xs text-slate-300">Built for Every Generation</p>
+                      <p class="text-sm font-bold text-white mt-0.5">JeevayaCare Ecosystem</p>
+                    </div>
+                    <button
+                      type="button"
+                      (click)="openWaitlistModal('Whole Family (All Ages)')"
+                      class="px-4 py-2.5 rounded-xl bg-[#00A896] hover:bg-[#008778] text-white text-xs font-bold transition-all cursor-pointer shrink-0">
+                      Get Early Access
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== CLINICAL TRUST, PRIVACY & GOVERNANCE STANDARDS ==================== -->
+      <section id="trust-standards" class="py-16 sm:py-24 bg-[#0F4C81] text-white relative overflow-hidden">
+        <div class="absolute inset-0 pointer-events-none opacity-15">
+          <div class="absolute -bottom-32 -right-32 w-[500px] h-[500px] rounded-full bg-[#00A896] blur-3xl"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div class="max-w-3xl mx-auto text-center mb-14">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-white/10 border border-white/20 text-[#00A896] text-xs font-bold uppercase tracking-wider">
+              Built on Institutional Trust
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold mt-3">
+              Healthcare-grade governance for your entire family
+            </h2>
+            <p class="text-slate-200 mt-3 text-base sm:text-lg">
+              Whether we are safeguarding a newborn’s immunization record or coordinating a senior’s home nurse visit, trust is engineered into every layer.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+            <div class="p-7 rounded-3xl bg-white/10 backdrop-blur-md border border-white/15 space-y-3">
+              <div class="w-11 h-11 rounded-2xl bg-[#00A896]/25 text-[#00A896] flex items-center justify-center font-extrabold text-lg">
+                &#10003;
+              </div>
+              <h3 class="text-xl font-bold text-white">Strict Caregiver Vetting</h3>
+              <p class="text-sm text-slate-200 leading-relaxed">
+                Every JeevayaCare nurse, physiotherapist, and diagnostic phlebotomist undergoes multi-step council license verification, background screening, and age-specific clinical training.
+              </p>
+            </div>
+
+            <div class="p-7 rounded-3xl bg-white/10 backdrop-blur-md border border-white/15 space-y-3">
+              <div class="w-11 h-11 rounded-2xl bg-[#00A896]/25 text-[#00A896] flex items-center justify-center font-extrabold text-lg">
+                &#128274;
+              </div>
+              <h3 class="text-xl font-bold text-white">ABDM-Aligned Encrypted Vault</h3>
+              <p class="text-sm text-slate-200 leading-relaxed">
+                Your family’s medical records are end-to-end encrypted, aligned with India’s ABDM &amp; DPDP data protection frameworks, and never monetized or shared without explicit consent.
+              </p>
+            </div>
+
+            <div class="p-7 rounded-3xl bg-white/10 backdrop-blur-md border border-white/15 space-y-3">
+              <div class="w-11 h-11 rounded-2xl bg-[#00A896]/25 text-[#00A896] flex items-center justify-center font-extrabold text-lg">
+                &#127758;
+              </div>
+              <h3 class="text-xl font-bold text-white">Pan-India &amp; NRI Continuity</h3>
+              <p class="text-sm text-slate-200 leading-relaxed">
+                Designed for households across Hyderabad, Bengaluru, Chennai, Mumbai, Delhi NCR, Pune, and Bhopal—with seamless family access across India and global NRI timezones.
+              </p>
+            </div>
+          </div>
+
+          <!-- Editorial Early Access Banner -->
+          <div class="mt-14 p-7 sm:p-10 rounded-3xl bg-white text-slate-900 flex flex-col lg:flex-row items-center justify-between gap-6 shadow-2xl">
+            <div class="text-center lg:text-left max-w-2xl">
+              <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900">
+                Bring JeevayaCare to your entire family
+              </h3>
+              <p class="text-slate-600 text-sm sm:text-base mt-1.5">
+                Join our early-access family cohort for priority onboarding across all age groups and a complimentary 1-on-1 family care setup call.
+              </p>
+            </div>
+            <button
+              type="button"
+              (click)="openWaitlistModal('Whole Family (All Ages)')"
+              class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-[#0F4C81] hover:bg-[#0A365C] text-white font-semibold text-base shadow-md transition-all shrink-0 cursor-pointer">
+              Join the Early Access Waitlist &rarr;
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== FAQ ACCORDION ==================== -->
+      <section id="faq" class="py-16 sm:py-24 bg-[#F8FAFC]">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center mb-12">
+            <span class="text-xs font-bold uppercase tracking-widest text-[#00A896]">Questions &amp; Answers</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2">
+              Frequently Asked Questions
+            </h2>
+            <p class="text-slate-600 mt-3 text-base">
+              Learn more about how JeevayaCare works for families across India and abroad.
+            </p>
+          </div>
+
+          <div class="space-y-3.5">
+            @for (item of faqItems; track item.question; let idx = $index) {
+              <div class="rounded-2xl bg-white border border-slate-200/90 overflow-hidden shadow-sm">
+                <button
+                  type="button"
+                  (click)="toggleFaq(idx)"
+                  [attr.aria-expanded]="openFaqIndex() === idx"
+                  class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-slate-50/80 transition-colors cursor-pointer">
+                  <span class="font-bold text-slate-900 text-base sm:text-[17px]">{{ item.question }}</span>
+                  <span
+                    [class]="openFaqIndex() === idx
+                      ? 'w-8 h-8 rounded-full bg-[#0F4C81] text-white flex items-center justify-center shrink-0 transition-transform duration-200 rotate-45'
+                      : 'w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center shrink-0 transition-transform duration-200'">
+                    +
+                  </span>
+                </button>
+
+                @if (openFaqIndex() === idx) {
+                  <div class="px-6 pb-5 pt-1 text-sm sm:text-[15px] text-slate-600 leading-relaxed border-t border-slate-100">
+                    {{ item.answer }}
+                  </div>
+                }
+              </div>
+            }
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== FOOTER ==================== -->
+      <footer class="bg-slate-900 text-slate-300 pt-16 pb-10 border-t border-slate-800 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-slate-800">
+            <!-- Brand Column -->
+            <div class="lg:col-span-5 space-y-4">
+              <a href="#" class="inline-flex items-center gap-3">
+                <svg class="w-9 h-9" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M31 7L12 14.5V30.5C12 42.8 19.6 52.4 31 57C23.5 52.8 18.5 45.2 18.5 36.2V19.5L31 14.8V35.5C31 41.2 26.8 45.2 21.5 45.2C18.8 45.2 16.5 44.1 15 42.4" stroke="#38BDF8" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M35.5 8.8L52 15.2V27.5" stroke="#00A896" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M52 36.5C50.4 46.2 43.2 53.5 32 57.5C28.8 56.3 25.9 54.8 23.4 52.9" stroke="#00A896" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M33.5 32.5H38.5L41.5 24.5L45.5 39.5L48.5 32.5H54.5" stroke="#00A896" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span class="text-2xl font-extrabold tracking-tight text-white">
+                  Jeevaya<span class="text-[#00A896]">Care</span>
+                </span>
+              </a>
+              <p class="text-sm text-slate-400 max-w-md leading-relaxed">
+                One connected health circle for every generation of your family. Uniting an age-adaptive mobile app, vetted home care professionals, and connected health readiness across India and the world.
+              </p>
+            </div>
+
+            <!-- Product Navigation -->
+            <div class="lg:col-span-2 space-y-3">
+              <h4 class="text-sm font-bold text-white uppercase tracking-wider">Product</h4>
+              <ul class="space-y-2.5 text-sm text-slate-400">
+                <li><a href="#why-jeevayacare" class="hover:text-[#00A896] transition-colors">Our Vision</a></li>
+                <li><a href="#product-ecosystem" class="hover:text-[#00A896] transition-colors">The Ecosystem</a></li>
+                <li><a href="#trust-standards" class="hover:text-[#00A896] transition-colors">Clinical Standards</a></li>
+                <li><a href="#faq" class="hover:text-[#00A896] transition-colors">FAQ</a></li>
+              </ul>
+            </div>
+
+            <!-- Cities -->
+            <div class="lg:col-span-2 space-y-3">
+              <h4 class="text-sm font-bold text-white uppercase tracking-wider">Care Hubs</h4>
+              <ul class="space-y-2 text-sm text-slate-400">
+                <li>Hyderabad &amp; Bengaluru</li>
+                <li>Chennai &amp; Pune</li>
+                <li>Mumbai &amp; Delhi NCR</li>
+                <li>Bhopal &amp; Expanding</li>
+              </ul>
+            </div>
+
+            <!-- Contact Details -->
+            <div class="lg:col-span-3 space-y-3">
+              <h4 class="text-sm font-bold text-white uppercase tracking-wider">Get In Touch</h4>
+              <p class="text-sm text-slate-400">
+                Web: <a href="https://jeevayacare.com" class="text-[#00A896] hover:underline font-medium">jeevayacare.com</a>
+              </p>
+              <p class="text-sm text-slate-400">
+                Email: <a href="mailto:care@jeevayacare.com" class="text-white hover:text-[#00A896] transition-colors font-medium">care&#64;jeevayacare.com</a>
+              </p>
+              <button
+                type="button"
+                (click)="openWaitlistModal('Whole Family (All Ages)')"
+                class="mt-2 px-4 py-2.5 rounded-xl bg-[#00A896] hover:bg-[#008778] text-white text-xs font-bold transition-all cursor-pointer">
+                Join Family Waitlist
+              </button>
+            </div>
+          </div>
+
+          <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+            <p>&copy; 2026 JeevayaCare Health Technologies Pvt. Ltd. (jeevayacare.com). All rights reserved.</p>
+            <div class="flex items-center gap-6">
+              <a href="#trust-standards" class="hover:text-slate-300">Privacy &amp; DPDP</a>
+              <a href="#trust-standards" class="hover:text-slate-300">Clinical Governance</a>
+              <a href="#faq" class="hover:text-slate-300">Support</a>
+            </div>
+          </div>
+        </div>
+      </footer>
+
+      <!-- ==================== PRODUCT EARLY ACCESS WAITLIST MODAL ==================== -->
+      @if (waitlistModalOpen()) {
+        <div
+          class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/65 backdrop-blur-sm"
+          (click)="closeWaitlistModal()"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="waitlist-modal-title">
+          <div
+            class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-200 relative modal-reveal"
+            (click)="$event.stopPropagation()">
+
+            <!-- Close Button -->
+            <button
+              type="button"
+              (click)="closeWaitlistModal()"
+              class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition-colors cursor-pointer"
+              aria-label="Close modal">
+              &#10005;
+            </button>
+
+            @if (!waitlistSubmitted()) {
+              <div>
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-50 text-[#008778] text-xs font-bold mb-3">
+                  JeevayaCare Early Access
+                </div>
+                <h3 id="waitlist-modal-title" class="text-2xl font-extrabold text-slate-900">Reserve Your Family Invite</h3>
+                <p class="text-sm text-slate-600 mt-1 mb-6">
+                  Tell us a little about your household. Our Care Onboarding Specialist will reach out to tailor JeevayaCare for your family across every age group.
+                </p>
+
+                <form [formGroup]="waitlistForm" (ngSubmit)="submitWaitlistForm()" class="space-y-4" novalidate>
+                  <!-- Your Name -->
+                  <div>
+                    <label for="fullName" class="block text-xs font-bold text-slate-900 uppercase tracking-wide mb-1.5">
+                      Your Full Name *
+                    </label>
+                    <input
+                      id="fullName"
+                      type="text"
+                      formControlName="fullName"
+                      placeholder="e.g., Ananya Sharma"
+                      class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-[#0F4C81] focus:ring-2 focus:ring-[#0F4C81]/15" />
+                    @if (waitlistForm.controls.fullName.touched && waitlistForm.controls.fullName.invalid) {
+                      <p class="text-xs text-rose-600 font-medium mt-1">Please enter your full name (at least 2 characters).</p>
+                    }
+                  </div>
+
+                  <!-- Email & WhatsApp/Phone -->
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label for="email" class="block text-xs font-bold text-slate-900 uppercase tracking-wide mb-1.5">
+                        Email Address *
+                      </label>
+                      <input
+                        id="email"
+                        type="email"
+                        formControlName="email"
+                        placeholder="you@example.com"
+                        class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-[#0F4C81] focus:ring-2 focus:ring-[#0F4C81]/15" />
+                      @if (waitlistForm.controls.email.touched && waitlistForm.controls.email.invalid) {
+                        <p class="text-xs text-rose-600 font-medium mt-1">Please enter a valid email address.</p>
+                      }
+                    </div>
+
+                    <div>
+                      <label for="phone" class="block text-xs font-bold text-slate-900 uppercase tracking-wide mb-1.5">
+                        WhatsApp / Phone *
+                      </label>
+                      <input
+                        id="phone"
+                        type="tel"
+                        formControlName="phone"
+                        placeholder="+91 98765 43210"
+                        class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-[#0F4C81] focus:ring-2 focus:ring-[#0F4C81]/15" />
+                      @if (waitlistForm.controls.phone.touched && waitlistForm.controls.phone.invalid) {
+                        <p class="text-xs text-rose-600 font-medium mt-1">Please enter a valid phone number.</p>
+                      }
+                    </div>
+                  </div>
+
+                  <!-- Family Care Focus & City -->
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label for="familyFocus" class="block text-xs font-bold text-slate-900 uppercase tracking-wide mb-1.5">
+                        Primary Care Focus *
+                      </label>
+                      <select
+                        id="familyFocus"
+                        formControlName="familyFocus"
+                        class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:border-[#0F4C81] focus:ring-2 focus:ring-[#0F4C81]/15">
+                        <option value="Whole Family (All Ages)">Whole Family (All Ages)</option>
+                        <option value="Young Parents & Kids">Young Parents &amp; Kids</option>
+                        <option value="Adult Preventive & Chronic Care">Adult Preventive &amp; Chronic Care</option>
+                        <option value="Aging Parents & Senior Care">Aging Parents &amp; Senior Care</option>
+                        <option value="Global NRI Household">Global NRI Household</option>
+                      </select>
+                    </div>
+
+                    <div>
+                      <label for="familyCity" class="block text-xs font-bold text-slate-900 uppercase tracking-wide mb-1.5">
+                        Primary City in India *
+                      </label>
+                      <select
+                        id="familyCity"
+                        formControlName="familyCity"
+                        class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:border-[#0F4C81] focus:ring-2 focus:ring-[#0F4C81]/15">
+                        <option value="Hyderabad">Hyderabad</option>
+                        <option value="Bengaluru">Bengaluru</option>
+                        <option value="Chennai">Chennai</option>
+                        <option value="Mumbai">Mumbai</option>
+                        <option value="Delhi NCR">Delhi NCR</option>
+                        <option value="Pune">Pune</option>
+                        <option value="Bhopal">Bhopal</option>
+                        <option value="Other Indian City">Other Indian City</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <button
+                    type="submit"
+                    class="w-full py-3.5 rounded-2xl bg-[#0F4C81] hover:bg-[#0A365C] text-white font-semibold text-sm shadow-md transition-all cursor-pointer">
+                    Request Early Access &rarr;
+                  </button>
+                </form>
+              </div>
+            } @else {
+              <!-- Confirmation View -->
+              <div class="text-center py-6 space-y-4">
+                <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto text-3xl font-bold">
+                  &#10003;
+                </div>
+                <h3 class="text-2xl font-extrabold text-slate-900">You're on the Priority List!</h3>
+                <p class="text-sm text-slate-600 leading-relaxed max-w-sm mx-auto">
+                  Thank you, <strong>{{ submittedDetails().fullName }}</strong>! We have reserved early access for your <strong>{{ submittedDetails().familyFocus }}</strong> circle in <strong>{{ submittedDetails().familyCity }}</strong> and sent a confirmation to <strong>{{ submittedDetails().email }}</strong>.
+                </p>
+                <div class="p-3.5 rounded-2xl bg-[#F8FAFC] border border-slate-200 text-xs text-slate-500">
+                  Questions before your onboarding call? Write to <span class="font-semibold text-[#0F4C81]">care&#64;jeevayacare.com</span>
+                </div>
+                <button
+                  type="button"
+                  (click)="closeWaitlistModal()"
+                  class="mt-2 px-6 py-3 rounded-xl bg-[#0F4C81] text-white text-sm font-semibold hover:bg-[#0A365C] transition-all cursor-pointer">
+                  Return to JeevayaCare
+                </button>
+              </div>
+            }
+          </div>
+        </div>
+      }
+
+    </div>
